@@ -6,8 +6,8 @@ import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.product.Product;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class App {
@@ -86,18 +86,32 @@ public class App {
 
         // Тестирование поиска
         System.out.println("\n--- Поиск по запросу 'Товар1' ---");
-        System.out.println(Arrays.toString(searchEngine.search("Товар1")));
+        List<Searchable> results1 = searchEngine.search("Товар1");
+        for (Searchable result : results1) {
+            System.out.println(result.getStringRepresentation());
+        }
 
         System.out.println("\n--- Поиск по запросу 'скидка' ---");
-        System.out.println(Arrays.toString(searchEngine.search("скидка")));
+        List<Searchable> results2 = searchEngine.search("скидка");
+        for (Searchable result : results2) {
+            System.out.println(result.getStringRepresentation());
+        }
 
         System.out.println("\n--- Поиск по запросу 'новинка' ---");
-        System.out.println(Arrays.toString(searchEngine.search("новинка")));
+        List<Searchable> results3 = searchEngine.search("новинка");
+        for (Searchable result : results3) {
+            System.out.println(result.getStringRepresentation());
+        }
 
         System.out.println("\n--- Поиск по запросу 'xyz' (не найдено) ---");
-        System.out.println(Arrays.toString(searchEngine.search("xyz")));
-
-        // Демонстрация поиска лучшего совпадения
+        List<Searchable> results4 = searchEngine.search("xyz");
+        if (results4.isEmpty()) {
+            System.out.println("Ничего не найдено");
+        } else {
+            for (Searchable result : results4) {
+                System.out.println(result.getStringRepresentation());
+            }
+        }
         System.out.println("\n--- Поиск лучшего совпадения для 'Товар1' ---");
         try {
             System.out.println(searchEngine.findBestMatch("Товар1"));
