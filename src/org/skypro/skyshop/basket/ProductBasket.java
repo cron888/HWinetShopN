@@ -14,8 +14,8 @@ public class ProductBasket {
 
     public int getTotalCost() {
         int total = 0;
-        for (Product product : products) {
-            total += product.getPrice();
+        for (int i = 0; i < size; i++) {
+            total += products[i].getPrice();
         }
         return total;
     }
@@ -26,7 +26,8 @@ public class ProductBasket {
             return;
         }
         int specialCount = 0;
-        for (Product product : products) {
+        for (int i = 0; i < size; i++) {
+            Product product = products[i];
             System.out.println(product.toString());
             if (product.isSpecial()) {
                 specialCount++;
