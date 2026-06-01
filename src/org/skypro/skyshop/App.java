@@ -41,8 +41,8 @@ public class App {
         basket.addProduct(product2);
         basket.addProduct(product3);
 
-        // Добавление продукта в заполненную корзину
-        for (int i = 0; i < 5; i++) {
+        // Добавление продуктов в корзину
+        for (int i = 0; i < 3; i++) {
             basket.addProduct(new SimpleProduct("ДопТовар" + i, 50));
         }
 
@@ -109,6 +109,31 @@ public class App {
             System.out.println(searchEngine.findBestMatch("xyz"));
         } catch (BestResultNotFound e) {
             System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        // Демонстрация удаления продуктов из корзины
+        System.out.println("\n--- Удаление существующего продукта ---");
+        List<Product> removed = basket.removeProductsByName("Товар1");
+        System.out.println("Удаленные продукты:");
+        for (Product product : removed) {
+            System.out.println(product.toString());
+        }
+        System.out.println("\nСодержимое корзины после удаления:");
+        basket.printBasket();
+
+        System.out.println("\n--- Удаление несуществующего продукта ---");
+        List<Product> removed2 = basket.removeProductsByName("НеcуществующийТовар");
+        if (removed2.isEmpty()) {
+            System.out.println("Список пуст");
+        }
+        System.out.println("\nСодержимое корзины:");
+        basket.printBasket();
+
+        // Демонстрация поиска (все результаты)
+        System.out.println("\n--- Поиск по запросу 'Товар' (все результаты) ---");
+        List<Searchable> searchResults = searchEngine.search("Товар");
+        for (Searchable result : searchResults) {
+            System.out.println(result.getStringRepresentation());
         }
     }
 }

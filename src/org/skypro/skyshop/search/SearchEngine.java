@@ -3,46 +3,35 @@ package org.skypro.skyshop.search;
 import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
-public class SearchEngine {
-    private final Searchable[] searchableItems;
-    private int itemCount = 0;
+import java.util.ArrayList;
+import java.util.List;
 
-    public SearchEngine(int capacity) {
-        this.searchableItems = new Searchable[capacity];
-    }
+public class SearchEngine {
+    private final List<Searchable> searchableItems = new ArrayList<>();
 
     public void add(Searchable item) {
-        if (itemCount < searchableItems.length) {
-            searchableItems[itemCount++] = item;
-        }
+        searchableItems.add(item);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] results = new Searchable[5];
-        int resultCount = 0;
-
-        for (int i = 0; i < itemCount; i++) {
-            Searchable item = searchableItems[i];
+    public List<Searchable> search(String query) {
+        List<Searchable> results = new ArrayList<>();
+        for (Searchable item : searchableItems) {
             if (item.getSearchTerm().toLowerCase().contains(query.toLowerCase())) {
-                results[resultCount++] = item;
-                if (resultCount == 5) {
-                    break;
-                }
+                results.add(item);
             }
         }
         return results;
     }
 
     public Searchable findBestMatch(String search) throws BestResultNotFound {
-        if (itemCount == 0) {
+        if (searchableItems.isEmpty()) {
             throw new BestResultNotFound("Не найдено подходящего результата для запроса: '" + search + "'");
         }
 
         Searchable bestMatch = null;
         int maxCount = -1;
 
-        for (int i = 0; i < itemCount; i++) {
-            Searchable item = searchableItems[i];
+        for (Searchable item : searchableItems) {
             int count = countOccurrences(item.getSearchTerm().toLowerCase(), search.toLowerCase());
             if (count > maxCount) {
                 maxCount = count;
