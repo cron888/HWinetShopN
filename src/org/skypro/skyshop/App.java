@@ -8,6 +8,7 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class App {
     public static void main(String[] args) {
@@ -70,7 +71,7 @@ public class App {
         // Поиск товара по имени в пустой корзине
         System.out.println("Корзина содержит Товар1 в пустой корзине: " + basket.containsProduct("Товар1"));
 
-        SearchEngine searchEngine = new SearchEngine(10);
+        SearchEngine searchEngine = new SearchEngine();
         searchEngine.add(product1);
         searchEngine.add(product2);
         searchEngine.add(product3);
