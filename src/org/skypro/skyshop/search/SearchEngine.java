@@ -4,7 +4,9 @@ import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class SearchEngine {
     private final List<Searchable> searchableItems = new ArrayList<>();
@@ -13,11 +15,11 @@ public class SearchEngine {
         searchableItems.add(item);
     }
 
-    public List<Searchable> search(String query) {
-        List<Searchable> results = new ArrayList<>();
+    public Map<String, Searchable> search(String query) {
+        Map<String, Searchable> results = new HashMap<>();
         for (Searchable item : searchableItems) {
             if (item.getSearchTerm().toLowerCase().contains(query.toLowerCase())) {
-                results.add(item);
+                results.put(item.getName(), item);
             }
         }
         return results;

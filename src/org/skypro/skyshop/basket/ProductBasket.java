@@ -3,33 +3,47 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.product.Product;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductBasket {
-    private final List<Product> products = new ArrayList<>();
+    private final Map<String, List<Product>> productsByName = new HashMap<>();
 
     public void addProduct(Product product) {
-        products.add(product);
+        String name = product.getName();
+        productsByName.computeIfAbsent(name, k -> new ArrayList<>()).add(product);
     }
 
     public int getTotalCost() {
         int total = 0;
-        for (Product product : products) {
-            total += product.getPrice();
+        for (List<Product> productList : productsByName.values()) {
+            for (Product product : productList) {
+                total += product.getPrice();
+            }
         }
         return total;
     }
 
     public void printBasket() {
-        if (products.isEmpty()) {
+        boolean isEmpty = true;
+        for (List<Product> productList : productsByName.values()) {
+            if (!productList.isEmpty()) {
+                isEmpty = false;
+                break;
+            }
+        }
+        if (isEmpty) {
             System.out.println("в корзине пусто");
             return;
         }
         int specialCount = 0;
-        for (Product product : products) {
-            System.out.println(product.toString());
-            if (product.isSpecial()) {
-                specialCount++;
+        for (List<Product> productList : productsByName.values()) {
+            for (Product product : productList) {
+                System.out.println(product.toString());
+                if (product.isSpecial()) {
+                    specialCount++;
+                }
             }
         }
         System.out.println("Итого: " + getTotalCost());
@@ -37,27 +51,18 @@ public class ProductBasket {
     }
 
     public boolean containsProduct(String name) {
-        for (Product product : products) {
-            if (product.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
+        return productsByName.containsKey(name);
     }
 
     public void clear() {
-        products.clear();
+        productsByName.clear();
     }
 
     public List<Product> removeProductsByName(String name) {
-        List<Product> removedProducts = new ArrayList<>();
-        products.removeIf(product -> {
-            if (product.getName().equals(name)) {
-                removedProducts.add(product);
-                return true;
-            }
-            return false;
-        });
+        List<Product> removedProducts = productsByName.remove(name);
+        if (removedProducts == null) {
+            return new ArrayList<>();
+        }
         return removedProducts;
     }
 }

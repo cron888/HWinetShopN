@@ -9,6 +9,7 @@ import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.product.Product;
 
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -86,30 +87,30 @@ public class App {
 
         // Тестирование поиска
         System.out.println("\n--- Поиск по запросу 'Товар1' ---");
-        List<Searchable> results1 = searchEngine.search("Товар1");
-        for (Searchable result : results1) {
-            System.out.println(result.getStringRepresentation());
+        Map<String, Searchable> results1 = searchEngine.search("Товар1");
+        for (Map.Entry<String, Searchable> entry : results1.entrySet()) {
+            System.out.println(entry.getValue().getStringRepresentation());
         }
 
         System.out.println("\n--- Поиск по запросу 'скидка' ---");
-        List<Searchable> results2 = searchEngine.search("скидка");
-        for (Searchable result : results2) {
-            System.out.println(result.getStringRepresentation());
+        Map<String, Searchable> results2 = searchEngine.search("скидка");
+        for (Map.Entry<String, Searchable> entry : results2.entrySet()) {
+            System.out.println(entry.getValue().getStringRepresentation());
         }
 
         System.out.println("\n--- Поиск по запросу 'новинка' ---");
-        List<Searchable> results3 = searchEngine.search("новинка");
-        for (Searchable result : results3) {
-            System.out.println(result.getStringRepresentation());
+        Map<String, Searchable> results3 = searchEngine.search("новинка");
+        for (Map.Entry<String, Searchable> entry : results3.entrySet()) {
+            System.out.println(entry.getValue().getStringRepresentation());
         }
 
         System.out.println("\n--- Поиск по запросу 'xyz' (не найдено) ---");
-        List<Searchable> results4 = searchEngine.search("xyz");
+        Map<String, Searchable> results4 = searchEngine.search("xyz");
         if (results4.isEmpty()) {
             System.out.println("Ничего не найдено");
         } else {
-            for (Searchable result : results4) {
-                System.out.println(result.getStringRepresentation());
+            for (Map.Entry<String, Searchable> entry : results4.entrySet()) {
+                System.out.println(entry.getValue().getStringRepresentation());
             }
         }
         System.out.println("\n--- Поиск лучшего совпадения для 'Товар1' ---");
@@ -146,9 +147,9 @@ public class App {
 
         // Демонстрация поиска (все результаты)
         System.out.println("\n--- Поиск по запросу 'Товар' (все результаты) ---");
-        List<Searchable> searchResults = searchEngine.search("Товар");
-        for (Searchable result : searchResults) {
-            System.out.println(result.getStringRepresentation());
+        Map<String, Searchable> searchResults = searchEngine.search("Товар");
+        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
+            System.out.println(entry.getValue().getStringRepresentation());
         }
     }
 }
