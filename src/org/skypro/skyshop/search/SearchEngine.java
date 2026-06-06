@@ -3,23 +3,27 @@ package org.skypro.skyshop.search;
 import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class SearchEngine {
-    private final List<Searchable> searchableItems = new ArrayList<>();
+    private final Set<Searchable> searchableItems = new HashSet<>();
 
     public void add(Searchable item) {
         searchableItems.add(item);
     }
 
-    public Map<String, Searchable> search(String query) {
-        Map<String, Searchable> results = new HashMap<>();
+    public Set<Searchable> search(String query) {
+        Comparator<Searchable> comparator = Comparator
+            .comparingInt((Searchable s) -> -s.getName().length())
+            .thenComparing(s -> s.getName());
+        
+        Set<Searchable> results = new TreeSet<>(comparator);
         for (Searchable item : searchableItems) {
             if (item.getSearchTerm().toLowerCase().contains(query.toLowerCase())) {
-                results.put(item.getName(), item);
+                results.add(item);
             }
         }
         return results;
