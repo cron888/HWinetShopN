@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ProductBasket {
     private final Map<String, List<Product>> productsByName = new HashMap<>();
@@ -16,38 +17,29 @@ public class ProductBasket {
     }
 
     public int getTotalCost() {
-        int total = 0;
-        for (List<Product> productList : productsByName.values()) {
-            for (Product product : productList) {
-                total += product.getPrice();
-            }
-        }
-        return total;
+        return productsByName.values().stream()
+            .flatMap(List::stream)
+            .mapToInt(Product::getPrice)
+            .sum();
     }
 
     public void printBasket() {
-        boolean isEmpty = true;
-        for (List<Product> productList : productsByName.values()) {
-            if (!productList.isEmpty()) {
-                isEmpty = false;
-                break;
-            }
-        }
-        if (isEmpty) {
+        if (productsByName.values().stream().allMatch(List::isEmpty)) {
             System.out.println("в корзине пусто");
             return;
         }
-        int specialCount = 0;
-        for (List<Product> productList : productsByName.values()) {
-            for (Product product : productList) {
-                System.out.println(product.toString());
-                if (product.isSpecial()) {
-                    specialCount++;
-                }
-            }
-        }
+        productsByName.values().stream()
+            .flatMap(List::stream)
+            .forEach(System.out::println);
         System.out.println("Итого: " + getTotalCost());
-        System.out.println("Специальных товаров: " + specialCount);
+        System.out.println("Специальных товаров: " + getSpecialCount());
+    }
+
+    private long getSpecialCount() {
+        return productsByName.values().stream()
+            .flatMap(List::stream)
+            .filter(Product::isSpecial)
+            .count();
     }
 
     public boolean containsProduct(String name) {
